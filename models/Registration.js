@@ -3,45 +3,61 @@ import mongoose from "mongoose";
 const registrationSchema = new mongoose.Schema(
   {
     registerNo: { type: String, unique: true, index: true },
+    
+    // Personal Information
     name: { type: String, required: true },
-    gender: String,
-    aadhar: { type: String, required: true },
+    gender: { type: String },
+    maritalStatus: { type: String },
+    dob: { type: String },
+    bloodGroup: { type: String },
+    nationality: { type: String },
+    
+    // Contact Information
+    mobile: { type: String, required: true, unique: true },
+    email: { type: String },
+    address: { type: String },
+    
+    // Aadhaar Information
+    aadhar: { type: String, required: true, unique: true },
     aadhaarUrl: { type: String, required: true },
-    maritalStatus: String,
-    dob: String,
-    bloodGroup: String, // Added
-    nationality: String, // Added
     
-    // Contact Info - Use "mobile" to match your frontend state
-    mobile: String, 
-    email: String,
-    address: String,
-
-    // Family Info
-    parentName: String, // Added
-    parentContact: String, // Added
-    guardianName: String, // Added
-    guardianContact: String, // Added
-
-    // Stay Info
-    checkinDate: String,
-    lockIn: String, // Added
-    apartmentName: String,
-    apartmentAddress: String,
-
-    // Employment Info
-    companyName: String, // Added
-    companyAddress: String, // Added
-    vehicleType: String, // Added
-    vehicleNumber: String, // Added
+    // Family Information
+    parentName: { type: String },
+    parentContact: { type: String },
+    guardianName: { type: String },
+    guardianContact: { type: String },
     
-    reference: [String],
+    // Stay Information
+    checkinDate: { type: String },
+    lockIn: { type: String },
+    apartmentName: { type: String },
+    apartmentAddress: { type: String },
+    
+    // Employment/Education Information
+    companyName: { type: String },
+    companyAddress: { type: String },
+    vehicleType: { type: String },
+    vehicleNumber: { type: String },
+    
+    // Reference & Documents
+    reference: [{ type: String }],
     photoUrl: { type: String, required: true },
     signatureUrl: { type: String, required: true },
+    
+    // Terms & Status
     agreedToTerms: { type: Boolean, required: true },
-    status: { type: String, default: "new" }
+    status: { type: String, default: "active", enum: ["active", "inactive", "blocked"] }
+    
   },
   { timestamps: true }
 );
+
+// Create indexes for better query performance
+registrationSchema.index({ mobile: 1 });
+registrationSchema.index({ aadhar: 1 });
+registrationSchema.index({ registerNo: 1 });
+registrationSchema.index({ name: 1 });
+registrationSchema.index({ createdAt: -1 });
+registrationSchema.index({ status: 1 });
 
 export default mongoose.model("Registration", registrationSchema);

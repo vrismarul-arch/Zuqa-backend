@@ -7,7 +7,7 @@ dotenv.config()
 await mongoose.connect(process.env.MONGO_URI)
 
 await Admin.create({
-  email: "admin@vrism.in",
+  email: "zuqa@vrism.in",
   password: "admin123",
 })
 
